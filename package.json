@@ -1,5 +1,5 @@
 {
-  "name": "quickdrop",
+  "name": "scan-to-drop",
   "version": "1.0.0",
   "description": "Fast P2P File Transfer",
   "main": "server.js",
