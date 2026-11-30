@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,19 +16,16 @@
   <div class="container">
     <header class="header">
       <div class="brand">
-        <div class="logo-dot"></div>
+        <img src="icon.png" alt="Scan to Drop" class="brand-logo" />
         <h1>Scan to Drop</h1>
       </div>
-      <div class="header-right">
-        <div id="statusPill" class="status-pill waiting">Waiting for device...</div>
-        <button id="themeToggle" class="icon-btn" title="Toggle Theme">☀️</button>
-      </div>
+      <div id="statusPill" class="status-pill waiting">Waiting for device...</div>
     </header>
 
     <!-- Screen 1: Connect via QR or 4-Digit PIN -->
     <main id="connectScreen" class="card connect-card">
       <h2>Scan to Connect</h2>
-      <p class="subtitle">Phone camera se QR scan karein ya neeche 4-digit PIN dalein.</p>
+      <p class="subtitle">Scan the QR code with your phone camera or enter the 4-digit PIN below.</p>
 
       <div class="radar-stage">
         <div class="pulse-ring"></div>
@@ -41,6 +38,10 @@
       <div class="pin-box">
         <span class="pin-label">Room PIN</span>
         <span id="roomPinDisplay" class="pin-code">----</span>
+        <div class="pin-actions">
+          <button id="copyLinkBtn" class="btn-chip">Copy Join Link</button>
+          <button id="newPinBtn" class="btn-chip">New PIN</button>
+        </div>
       </div>
 
       <div class="divider"><span>OR JOIN WITH PIN</span></div>
@@ -48,6 +49,14 @@
       <div class="join-row">
         <input type="text" id="joinPinInput" maxlength="4" placeholder="Enter 4-digit PIN" inputmode="numeric" />
         <button id="joinBtn" class="btn primary">Connect</button>
+      </div>
+
+      <div class="feature-strip">
+        <span>Direct P2P</span>
+        <span>•</span>
+        <span>No Size Limit</span>
+        <span>•</span>
+        <span>100% Private</span>
       </div>
     </main>
 
