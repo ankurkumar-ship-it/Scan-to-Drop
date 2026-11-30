@@ -2,11 +2,12 @@ const socket = io();
 
 // DOM Elements
 const statusPill = document.getElementById('statusPill');
-const themeToggle = document.getElementById('themeToggle');
 const toastContainer = document.getElementById('toastContainer');
 const connectScreen = document.getElementById('connectScreen');
 const transferScreen = document.getElementById('transferScreen');
 const roomPinDisplay = document.getElementById('roomPinDisplay');
+const copyLinkBtn = document.getElementById('copyLinkBtn');
+const newPinBtn = document.getElementById('newPinBtn');
 const joinPinInput = document.getElementById('joinPinInput');
 const joinBtn = document.getElementById('joinBtn');
 const disconnectBtn = document.getElementById('disconnectBtn');
@@ -36,18 +37,6 @@ const receivedFilesStore = [];
 const rtcConfig = {
   iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
 };
-
-// Theme Toggle
-const savedTheme = localStorage.getItem('qd-theme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
-themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-
-themeToggle.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('qd-theme', next);
-  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
-});
 
 // Toast & Sound Helpers
 function showToast(msg, type = 'info') {
@@ -99,10 +88,21 @@ function renderQR(pin) {
     text: joinUrl,
     width: 190,
     height: 190,
-    colorDark: '#070b14',
+    colorDark: '#0f172a',
     colorLight: '#ffffff'
   });
 }
+
+// Copy Join Link & Refresh PIN
+copyLinkBtn.addEventListener('click', () => {
+  const joinUrl = `${window.location.origin}/?room=${roomId}`;
+  navigator.clipboard.writeText(joinUrl);
+  showToast('Join link copied!', 'success');
+});
+
+newPinBtn.addEventListener('click', () => {
+  window.location.href = '/';
+});
 
 joinBtn.addEventListener('click', () => {
   const pin = joinPinInput.value.trim();
