@@ -369,7 +369,7 @@ downloadAllBtn.addEventListener('click', async () => {
   const zip = new JSZip();
   receivedFilesStore.forEach((f) => zip.file(f.name, f.blob));
   const content = await zip.generateAsync({ type: 'blob' });
-  triggerDownload(URL.createObjectURL(content), `QuickDrop_${Date.now()}.zip`);
+  triggerDownload(URL.createObjectURL(content), `ScanToDrop_${Date.now()}.zip`);
   downloadAllBtn.textContent = 'Download All ZIP';
 });
 
