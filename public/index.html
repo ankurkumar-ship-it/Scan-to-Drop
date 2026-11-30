@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickDrop — Fast P2P File Transfer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <h1>QuickDrop</h1>
+      </div>
+      <div class="header-right">
+        <div id="statusPill" class="status-pill waiting">Waiting for device...</div>
+        <button id="themeToggle" class="icon-btn" title="Toggle Theme">☀️</button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Connect via QR or 4-Digit PIN -->
+    <main id="connectScreen" class="card connect-card">
+      <h2>Scan to Connect</h2>
+      <p class="subtitle">Phone camera se QR scan karein ya neeche 4-digit PIN dalein.</p>
+
+      <div class="radar-stage">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring delay"></div>
+        <div class="qr-wrapper">
+          <div id="qrcode"></div>
+        </div>
+      </div>
+
+      <div class="pin-box">
+        <span class="pin-label">Room PIN</span>
+        <span id="roomPinDisplay" class="pin-code">----</span>
+      </div>
+
+      <div class="divider"><span>OR JOIN WITH PIN</span></div>
+
+      <div class="join-row">
+        <input type="text" id="joinPinInput" maxlength="4" placeholder="Enter 4-digit PIN" inputmode="numeric" />
+        <button id="joinBtn" class="btn primary">Connect</button>
+      </div>
+    </main>
+
+    <!-- Screen 2: Active Transfer Workspace -->
+    <main id="transferScreen" class="workspace hidden">
+      <div class="top-controls">
+        <label class="toggle">
+          <input type="checkbox" id="autoDownloadToggle" checked />
+          <span>Auto-Download Files</span>
+        </label>
+        <button id="disconnectBtn" class="btn danger-outline">Disconnect</button>
+      </div>
+
+      <!-- Drop Zone -->
+      <section id="dropZone" class="drop-zone">
+        <input type="file" id="fileInput" multiple hidden />
+        <div class="drop-content">
+          <div class="upload-icon">&#8679;</div>
+          <h3>Drop files here or click to select</h3>
+          <p>Photos, videos, PDFs — multiple files & any size supported</p>
+          <button id="selectFilesBtn" class="btn primary">Choose Files</button>
+        </div>
+      </section>
+
+      <!-- Live Clipboard Share -->
+      <section class="card clipboard-card">
+        <div class="section-head">
+          <h3>Quick Text / Link Share</h3>
+        </div>
+        <div class="clipboard-row">
+          <input type="text" id="textInput" placeholder="Paste a link or type text to send instantly..." />
+          <button id="sendTextBtn" class="btn secondary">Send</button>
+        </div>
+        <div id="receivedTexts" class="text-list"></div>
+      </section>
+
+      <!-- Transfer Queue & Received Files -->
+      <section class="card files-card">
+        <div class="section-head">
+          <h3>Transfers</h3>
+          <div class="head-actions">
+            <button id="downloadAllBtn" class="btn primary small hidden">Download All ZIP</button>
+            <button id="clearListBtn" class="btn secondary small hidden">Clear</button>
+          </div>
+        </div>
+        <div id="fileList" class="file-list">
+          <p class="empty-msg">No files transferred yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
